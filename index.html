@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+  <h3>Проверка знаков чисел a и b</h3>
+
+  <label>
+    Число a:
+    <input type="number" v-model.number="a" />
+  </label>
+  <br />
+  <label>
+    Число b:
+    <input type="number" v-model.number="b" />
+  </label>
+  <br />
+  <button @click="checkSigns">Проверить</button>
+
+  <p>Результат: {{ result }}</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+
+
+
+<script>
+new Vue({
+  el: '#app',
+  data() {
+    return {
+      a: 0,
+      b: 0,
+      result: ''
+    }
+  },
+  methods: {
+    checkSigns() {
+      // check if both are zero
+      if(this.a === 0 && this.b === 0) {
+        this.result = "Оба числа нулевые";
+        return;
+      }
+      
+
+      if (this.a * this.b > 0) {
+        this.result = "Числа одного знака";
+      } else if (this.a === 0 || this.b === 0) {
+        this.result = "Одно из чисел равно нулю";
+      } else {
+        this.result = "Числа разных знаков";
+      }
+    }
+  }
+})
+</script>
+</body>
+</html>
